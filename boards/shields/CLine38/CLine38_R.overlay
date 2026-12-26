@@ -1,3 +1,11 @@
+/*
+ * CLine38_R_for-her-keymap.overlay
+ * 作者の CLine38_R.overlay を、本人の roBa 移植キーマップ
+ * (レイヤー番号: MOUSE=4 / SCROLL=5) に合わせて1か所だけ変更した写し。
+ * 変更点: scroller の layers を <3> から <5> へ。
+ * ビルド時は本人の fork 側でこの内容を CLine38_R.overlay に反映すること。
+ */
+
 #include "CLine38.dtsi"
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors.dtsi>
@@ -72,7 +80,7 @@
 
 
     scroller {
-        layers = <3>;
+        layers = <5>;  // 本人のキーマップの SCROLL 層番号に合わせた (元は <3>)
         input-processors = 
             // <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             // <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
