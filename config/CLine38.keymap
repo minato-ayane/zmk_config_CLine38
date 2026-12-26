@@ -1,3 +1,23 @@
+/*
+ * CLine38_ported_draft.keymap
+ * 本人の roBa.keymap (43位置) を CLine38 (38位置) へ移植したドラフト。
+ * 生成: 2026-12-27 / 詳細は PORT_REPORT.md を参照。
+ *
+ * 注意:
+ * - roBa の位置 15, 16, 27, 28, 34 は CLine38 に受け皿が無く、割り当ては
+ *   落ちている (一覧は PORT_REPORT.md)。default_layer の &lt 6
+ *   (レイヤー6 入口 x2) も落ちたため、BT/システム系のキーは本人の決定
+ *   (2026-12-27) で作者方式に寄せ、SCROLL 層 (layer 5) へ配置した。
+ *   layer_6 は空 (全 &trans) のまま残置してある。
+ * - sensor-bindings (ロータリーエンコーダ) は CLine38 に受け皿が無いため
+ *   移植していない。
+ * - &trackball ノード (automouse-layer / scroll-layers) は roBa 側ボード
+ *   定義に依存するため移植していない。CLine38 側のポインティング設定は
+ *   作者 config 側の定義に従う。
+ * - &studio_unlock は SCROLL 層の作者デフォルト位置 (右親指) に置いた。
+ *   落とすと ZMK Studio から接続できなくなるため。
+ */
+
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
@@ -17,12 +37,27 @@
 
         tab {
             bindings = <&kp TAB>;
-            key-positions = <12 13>;
+            key-positions = <11 12>;
         };
 
         shift_tab {
             bindings = <&kp LS(TAB)>;
-            key-positions = <11 12>;
+            key-positions = <12 13>;
+        };
+
+        muhennkann {
+            bindings = <&to_layer_0 INT_MUHENKAN>;
+            key-positions = <11 10>;
+        };
+
+        double_quotation {
+            bindings = <&kp DOUBLE_QUOTES>;
+            key-positions = <18 19>;
+        };
+
+        eq {
+            bindings = <&kp EQUAL>;
+            key-positions = <22 23>;
         };
     };
 
@@ -51,70 +86,79 @@
 
         default_layer {
             bindings = <
-&kp Q           &kp W     &kp E     &kp R                &kp T                                             &kp Y      &kp U         &kp I       &kp O          &kp P    
-&mt LCTRL A     &kp S     &kp D     &kp F                &kp G                                             &kp H      &kp J         &kp K       &kp L          &mt RSFT MINUS
-&mt LSFT Z      &kp X     &kp C     &kp V                &kp B                                             &kp N      &kp M         &kp COMMA   &kp DOT        &mo 3
-                &kp LGUI  &kp LALT  &lt 2 INT_MUHENKAN   &lt 1 SPACE   &mt LSFT INT_HENKAN        &kp RET  &kp BSPC                             &kp DEL
+                &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &lt 5 I  &kp O  &kp P
+                &mt LG(LS(KP_NUMBER_5)) A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &lt 5 MINUS
+                &mt LS(LG(KP_NUMBER_4)) Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &mkp MB2
+                &mt LEFT_CONTROL F7  &mt LS(LEFT_GUI) TAB  &mt LEFT_GUI BACKSPACE  &mt LEFT_SHIFT LANGUAGE_2  &lt 2 SPACE  &lt 1 ENTER  &mt LEFT_SHIFT LANG1  &mkp MB1
             >;
         };
 
-        
-        layer_1 {
+        NUM {
             bindings = <
-&kp CARET      &kp NUMBER_7   &kp NUMBER_8   &kp NUMBER_9   &kp AT_SIGN                              &kp LEFT_PARENTHESIS    &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES      &kp SEMI    &kp EXCLAMATION
-&kp PLUS       &kp NUMBER_4   &kp NUMBER_5   &kp NUMBER_6   &kp HASH                                 &kp LEFT_BRACKET        &kp RIGHT_BRACKET      &kp SINGLE_QUOTE       &kp COLON   &kp QMARK
-&kp ASTERISK   &kp NUMBER_1   &kp NUMBER_2   &kp NUMBER_3   &kp UNDERSCORE                           &kp SLASH               &kp BACKSLASH          &kp AMPERSAND          &kp PIPE    &kp PERCENT
-               &kp NUMBER_0   &kp DOT        &kp COMMA      &trans          &trans          &kp RET  &kp BSPC                                                              &kp DOLLAR
+                &kp ESCAPE  &kp F3  &kp F1  &kp F2  &kp F3  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
+                &kp LG(LC(LEFT_ARROW))  &kp F12  &kp F4  &kp F5  &kp F6  &kp LEFT  &kp RIGHT  &kp UP_ARROW  &kp DOWN  &kp PAGE_UP
+                &kp LC(LG(RIGHT_ARROW))  &kp F11  &kp F7  &kp F8  &kp F9  &kp LS(LEFT_ARROW)  &kp LS(RIGHT)  &kp LS(UP_ARROW)  &kp LS(DOWN)  &kp PAGE_DOWN
+                &kp F10  &none  &none  &none  &none  &none  &kp LEFT_SHIFT  &mkp MB1
             >;
         };
 
+        FUNCTION {
+            bindings = <
+                &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp N5  &kp NUMBER_6  &kp N7  &kp N8  &kp N9  &kp N0
+                &kp PLUS  &kp MINUS  &kp ASTRK  &kp SLASH  &kp EQUAL  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp DOUBLE_QUOTES  &kp MINUS  &kp SLASH
+                &kp AT_SIGN  &kp UNDER  &kp HASH  &kp LS(LA(LG(V)))  &mt LESS_THAN COMMA  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp COLON  &kp EXCLAMATION  &kp QUESTION
+                &kp AMPERSAND  &kp TILDE  &kp ESCAPE  &kp LA(LG(D))  &none  &kp LEFT_GUI  &kp LGUI  &kp LS(LG(NUMBER_4))
+            >;
+        };
+
+        ARROW {
+            bindings = <
+                &kp ESCAPE  &kp LC(LS(TAB))  &kp UP_ARROW  &kp LC(TAB)  &trans  &trans  &trans  &trans  &trans  &trans
+                &kp HOME  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END  &trans  &trans  &trans  &trans  &trans
+                &kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans  &kp LG(LS(RIGHT_ARROW))  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &bootloader  &trans  &trans  &trans
+            >;
+        };
 
         MOUSE {
             bindings = <
-&trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LC(Y)   &kp LC(C)        &kp LC(V)        &kp LC(X)         &kp LC(P)
-&trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LC(Z)   &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LC(F)
-&trans   &kp F1   &kp F2   &kp F3   &kp F12                         &kp LC(A)   &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &kp HOME
-         &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                      &kp ESC
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
-
 
         SCROLL {
+            // BT/システム系は作者デフォルトの配置に倣ってこの層へ集約
+            // (2026-12-27 本人決定)。BT_PRV/BT_NXT のみ本人の layer_6 から
+            // 持ち越し、BT_SEL 0 の隣 (左親指) に置いた。
             bindings = <
-&bt BT_CLR       &trans         &trans         &trans         &trans                                &trans   &trans   &trans   &trans   &trans
-&bt BT_CLR_ALL   &bt BT_SEL 4   &trans         &trans         &trans                                &trans   &trans   &trans   &trans   &trans
-&trans           &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &trans                                &trans   &trans   &trans   &trans   &trans
-                 &bt BT_SEL 0   &trans         &trans         &trans   &trans      &studio_unlock   &trans                     &trans 
+                &bt BT_CLR  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &bt BT_CLR_ALL  &bt BT_SEL 4  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &trans  &trans  &trans  &trans  &trans  &trans
+                &bt BT_SEL 0  &bt BT_PRV  &bt BT_NXT  &trans  &trans  &studio_unlock  &trans  &trans
             >;
         };
-
-
-        layer_4 {
-            bindings = <
-&trans   &trans         &trans         &trans         &trans                        &trans   &trans   &trans   &trans   &trans
-&trans   &bt BT_SEL 4   &trans         &trans         &trans                        &trans   &trans   &trans   &trans   &trans
-&trans   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &trans                        &trans   &trans   &trans   &trans   &trans
-         &bt BT_SEL 0   &trans         &trans         &trans   &trans      &trans   &trans                     &trans
-            >;
-        };
-
-
-        layer_5 {
-            bindings = <
-&trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans
-         &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans      
-            >;
-        };
-
 
         layer_6 {
+            // 元 BT/システム層。中身は SCROLL 層へ移したため空。
+            // bootloader は ARROW 層に既にある。ここの NUMBER_1-3 は
+            // FUNCTION 層と重複するため移していない。
             bindings = <
-&trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans
-         &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        layer_7 {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
